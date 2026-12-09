@@ -51,6 +51,14 @@ The tests run from an Agent Zero checkout with the plugin at `usr/plugins/openco
 - Loopback HTTP through the installed LiteLLM, OpenAI and Anthropic SDKs for all three endpoints, plus no Responses → chat retry.
 - Real plugin discovery, provider merge, and both hook types firing through Agent Zero's extension loader.
 
+Checked against agent-zero `main` at `a6e41ca5`:
+
+- **Plugin tests:** 42 passed.
+- **Core tests with the plugin installed:** 3,555 passed. The 11 failures fail identically without the plugin (browser, editor and prompt-budget tests), and the Telegram tests need `aiogram`.
+- **Index validator:** `scripts/validate_plugin_submission.py` passes for this entry.
+- **Real OpenCode endpoints:** with an invalid key, all three routes get OpenCode's own `401 Invalid credential`, while an unknown path gets `404`.
+- **Live WebUI chat:** the Main model `qwen3.8-max` streamed over `/inference/go/anthropic/v1/messages` and the Utility model `glm-5.3-flash` used `/inference/go/openai/v1/chat/completions`. Both carried the Agent Zero user agent and the same hashed session id. A local stand-in server was used, so no paid usage.
+
 **Core hook note**
 
 No missing hook blocks this plugin; it works with the extension points above. One part is a workaround, though. Agent Zero picks the LiteLLM provider in `models._merge_provider_defaults`, which doesn't receive the model name. So for Messages models the plugin rewrites `provider` and `model_name` on the already-built `LiteLLMChatWrapper` instead of choosing the transport before construction. If you'd like a cleaner extension surface for per-model provider plugins, the minimal change would be to pass the model name into the existing extensible function:
