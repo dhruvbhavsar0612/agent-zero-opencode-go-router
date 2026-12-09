@@ -1,0 +1,7 @@
+name: opencode_go_router
+title: OpenCode Go Router
+description: Adds OpenCode Go as one model provider and sends each model to its native Chat Completions, Responses or Anthropic Messages endpoint with Agent Zero client and session headers.
+version: 0.1.0
+settings_sections: []
+per_project_config: false
+per_agent_config: false

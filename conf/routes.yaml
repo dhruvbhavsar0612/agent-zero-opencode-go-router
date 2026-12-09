@@ -1,0 +1,51 @@
+# Native API per OpenCode Go chat model, from `recommended_api` in
+# https://opencode.ai/inference/go/v1/models (checked 2026-12-09).
+# OpenCode translates every text model across its APIs, so an unknown model
+# falls back to chat and still works; listing it here only selects its native API.
+#
+# chat      -> OpenAI Chat Completions at https://opencode.ai/inference/go/openai/v1
+# responses -> OpenAI Responses at the same base
+# messages  -> Anthropic Messages at https://opencode.ai/inference/go/anthropic
+responses:
+  - grok-4.7
+  - gpt-6-luna
+  - gpt-5.6-luna
+  - muse-spark-1.3-contributor
+  - muse-spark-1.2-contributor
+  - subq-savant-1.4-free
+messages:
+  - claude-haiku-5-5
+  - minimax-m3
+  - qwen4-max
+  - qwen3.8-max
+  - qwen3.8-flash
+  - qwen3.7-plus
+chat:
+  - deepseek-v4.1-flash
+  - deepseek-v4-pro
+  - glm-5.4
+  - glm-5.3
+  - glm-5.3-flash
+  - kimi-k3.1-pro
+  - kimi-k3
+  - mimo-v2.6-pro
+  - mimo-v2.6-flash
+  - minimax-m4
+  - minimax-m3.1-flash
+  - longcat-2.5
+  - step-5
+  - hy4
+  - hy4-flash
+  - beam-contributor
+  - iceman-contributor-free
+  # Native API is Google Interactions, which Agent Zero has no transport for.
+  - gemini-4-argon
+# Checked only when a model id is not listed above.
+prefixes:
+  responses:
+    - grok-
+    - gpt-
+    - muse-spark-
+  messages:
+    - claude-
+    - qwen
